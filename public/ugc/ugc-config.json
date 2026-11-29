@@ -1,0 +1,193 @@
+{
+ "ugc-cold-rinse": {
+  "title": "The Cold Rinse",
+  "search": "AI UGC ads for haircare",
+  "hook": "Nobody sells haircare by telling you to use less.",
+  "mids": [
+   "Last 30 seconds: cold.",
+   "No new bottle. No new claim."
+  ],
+  "end": "Message us to get yours.",
+  "vo": [
+   4.68,
+   7.35,
+   5.25,
+   1.92
+  ],
+  "shots": [
+   "S1",
+   "S2",
+   "S3"
+  ]
+ },
+ "ugc-consultation-first": {
+  "title": "The Consultation First",
+  "search": "AI UGC ads for skin clinics",
+  "hook": "One question tells you if a clinic is worth it.",
+  "mids": [
+   "Do they ask you anything first?",
+   "A deposit is not a consultation."
+  ],
+  "end": "Message us to get yours.",
+  "vo": [
+   3.33,
+   5.68,
+   4.28,
+   2.23
+  ],
+  "shots": [
+   "S1",
+   "S2",
+   "S3"
+  ]
+ },
+ "ugc-december-diary": {
+  "title": "The December Diary",
+  "search": "AI UGC ads for salons",
+  "hook": "December is the worst month to miss a call.",
+  "mids": [
+   "Full diary. Three phones ringing.",
+   "Fewer calls missed, not more hours."
+  ],
+  "end": "Message us to get yours.",
+  "vo": [
+   2.58,
+   10.83,
+   5.44,
+   2.19
+  ],
+  "shots": [
+   "S1",
+   "S2",
+   "S3"
+  ]
+ },
+ "ugc-mirror-ad": {
+  "title": "The Mirror Ad",
+  "search": "AI UGC ads for skin clinics",
+  "hook": "This isn't your clinic's ad.",
+  "mids": [
+   "Made for skin clinics",
+   "No crew. No model. No filter."
+  ],
+  "end": "Message us to get yours.",
+  "vo": [
+   4.01,
+   4.78,
+   7.34,
+   2.07
+  ],
+  "shots": [
+   "S1",
+   "S2",
+   "S3",
+   "S4",
+   "S5"
+  ]
+ },
+ "ugc-one-word-review": {
+  "title": "The One-Word Review",
+  "search": "AI UGC ads for beauty therapists",
+  "hook": "The review that wins clients isn't the five star one.",
+  "mids": [
+   "What happened. How long. Whether it hurt.",
+   "\"Great service\" could be about a taxi."
+  ],
+  "end": "Message us to get yours.",
+  "vo": [
+   3.96,
+   5.4,
+   3.45,
+   1.82
+  ],
+  "shots": [
+   "S1",
+   "S2",
+   "S3"
+  ]
+ },
+ "ugc-patch-test": {
+  "title": "The Patch Test",
+  "search": "AI UGC ads for skincare",
+  "hook": "The least exciting skincare ad you'll see today.",
+  "mids": [
+   "24 hours. Inner forearm.",
+   "No transformation. No glow-up."
+  ],
+  "end": "Message us to get yours.",
+  "vo": [
+   3.49,
+   6.9,
+   5.79,
+   1.98
+  ],
+  "shots": [
+   "S1",
+   "S2",
+   "S3"
+  ]
+ },
+ "ugc-returns-page": {
+  "title": "The Returns Page",
+  "search": "AI UGC ads for skincare",
+  "hook": "The most persuasive page on a skincare site.",
+  "mids": [
+   "Not the reviews. The returns page.",
+   "Clear page. Believable brand."
+  ],
+  "end": "Message us to get yours.",
+  "vo": [
+   4.74,
+   7.36,
+   5.85,
+   1.86
+  ],
+  "shots": [
+   "S1",
+   "S2",
+   "S3"
+  ]
+ },
+ "ugc-saturday-slot": {
+  "title": "The Saturday Slot",
+  "search": "AI UGC ads for salons",
+  "hook": "I didn't leave because of the cut.",
+  "mids": [
+   "Rang Thursday. No answer. Booked elsewhere.",
+   "Nobody's hair was the problem."
+  ],
+  "end": "Message us to get yours.",
+  "vo": [
+   2.83,
+   7.83,
+   2.46,
+   1.91
+  ],
+  "shots": [
+   "S1",
+   "S2",
+   "S3"
+  ]
+ },
+ "ugc-voicemail-test": {
+  "title": "The Voicemail Test",
+  "search": "AI UGC ads for skin clinics",
+  "hook": "Ring your own clinic tonight. At seven.",
+  "mids": [
+   "Most owners have never heard their own voicemail.",
+   "It's the first thing a client hears."
+  ],
+  "end": "Message us to get yours.",
+  "vo": [
+   2.24,
+   8.71,
+   3.4,
+   1.95
+  ],
+  "shots": [
+   "S1",
+   "S2",
+   "S3"
+  ]
+ }
+}
