@@ -6,6 +6,7 @@ import { makeReel } from "./pound/Reel";
 import { poundReels } from "./pound/reels";
 import { TOTAL } from "./pound/theme";
 import { CaseStudy01 } from "./casestudy/CaseStudy";
+import { UGCAd, ugcDefaults, ugcSeconds, UGCProps } from "./ugc/UGCAd";
 import { SEVENDAYS_SECONDS, SevenDaysAd } from "./whichone/SevenDaysAd";
 import { InboxUnwrapped, UNWRAPPED_SECONDS } from "./whichone/InboxUnwrapped";
 import { DIARY_SECONDS, DiaryDrop } from "./whichone/DiaryDrop";
@@ -86,6 +87,8 @@ export const RemotionRoot: React.FC = () => {
         defaultProps={builtLiveDefaults}
         calculateMetadata={({ props }: { props: BuiltLiveProps }) => ({ durationInFrames: Math.round((props.videoSeconds + BL_END_SECONDS) * 30) })}
       />
+      <Composition id="UGC-Ad" component={UGCAd} fps={30} width={1080} height={1920} durationInFrames={600} defaultProps={ugcDefaults}
+        calculateMetadata={({ props }: { props: UGCProps }) => ({ durationInFrames: Math.round(ugcSeconds(props) * 30) })} />
       <Folder name="Which-One-Are-You">
         <Composition id="Ad-SevenDays" component={SevenDaysAd} fps={30} width={1080} height={1920} durationInFrames={Math.round(SEVENDAYS_SECONDS * 30)} />
         <Composition id="Inbox-Unwrapped" component={InboxUnwrapped} fps={30} width={1080} height={1920} durationInFrames={Math.round(UNWRAPPED_SECONDS * 30)} />
