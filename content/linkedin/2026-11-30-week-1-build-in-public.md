@@ -20,7 +20,7 @@ What I am changing this week:
 
 3. I am in three local business groups answering questions as me, not posting adverts.
 
-The honest part. I work in care in Bedfordshire and I build this at night. No team, no agency, no ad budget. Nine videos, a notebook, and a phone that does not stop ringing with ideas I have not built yet.
+The honest part. I build this at night, around a full-time job in Bedfordshire. No team, no agency, no ad budget. Nine videos, a notebook, and a phone that does not stop ringing with ideas I have not built yet.
 
 Week 2 starts tonight. Tell me what you would change and I will take the good ones.
 
