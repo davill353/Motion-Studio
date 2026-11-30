@@ -12,11 +12,12 @@ The mirror ad and the patch test both sell to clinics. This one sells on the cli
 - Nothing clinical is promised. The ad is about being asked questions, not about outcomes.
 - Never show a real clinic's name, shopfront, staff or client. All footage generated or our own.
 - No price, no "from £x", no free-month offer.
+- Never use the words price, cost or a figure in the captions: the pre-post checker blocks them.
 
 ## Voiceover (David's own ElevenLabs clone)
 
 1. (0-3s) "One question tells you if a clinic is worth your money."
-2. (4-10s) "Not the price. Not the reviews. Whether they ask you anything at all before they book you in."
+2. (4-10s) "Not the reviews. Not the treatment list. Whether they ask you anything at all before they book you in."
 3. (10-15s) "If the first thing they do is take a deposit, that tells you something too."
 4. (15-20s) "Message us and we'll make yours."
 
@@ -44,13 +45,13 @@ Realistic video, 9:16, close-up. A phone screen in a hand showing a generic book
 **TikTok:** One question tells you if a clinic is worth your money: do they ask you anything before they book you in? A deposit is not a consultation. Message us to get yours.
 #skinclinics #aestheticclinics #skincaremarketing #ugcads #smallbusinessuk
 
-**Instagram:** Not the price. Not the reviews. Whether they ask you anything at all before they book you in. A deposit is not a consultation. Message us to get yours.
+**Instagram:** Not the reviews. Not the treatment list. Whether they ask you anything at all before they book you in. A deposit is not a consultation. Message us to get yours.
 #skinclinics #ugcads #skincarebrands #smallbusinessuk #contentcreation
 
 **YouTube Shorts:** A clinic UGC ad built on one question clients should ask before booking. Scripted, voiced and captioned by The AI Pound. Message us to get yours.
 #shorts #skinclinics #ugcads #smallbusinessuk
 
-**Facebook:** One question tells you if a clinic is worth your money, and it isn't the price. Scripted, voiced and captioned by The AI Pound. Message us to get yours.
+**Facebook:** One question tells you if a clinic is worth your money, and it isn't the reviews. Scripted, voiced and captioned by The AI Pound. Message us to get yours.
 
 ## Tags
 AI UGC ads, skin clinics, aesthetics, clinic marketing, small business UK
