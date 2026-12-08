@@ -56,8 +56,8 @@ const End: React.FC<{ text: string; sub?: string }> = ({ text, sub }) => {
 
 export const UGCAd: React.FC<UGCProps> = (p) => {
   const { starts, total } = ugcTimeline(p.vo);
-  const seg1Shots = p.shots.length === 5 ? ["S2", "S3", "S4"] : ["S2"];
-  const seg2Shot = p.shots.length === 5 ? "S5" : "S3";
+  const seg1Shots = p.shots.slice(1, -1); // middle shots share the first mid segment (3 shots: S2; 4: S2,S3; 5: S2,S3,S4)
+  const seg2Shot = p.shots[p.shots.length - 1];
   const seg1Len = starts[2] - starts[1];
   const lowerThird = (text: string) => (
     <Fade style={{ position: "absolute", left: 60, right: 140, top: 1130 }}>
@@ -90,8 +90,8 @@ export const UGCAd: React.FC<UGCProps> = (p) => {
         <Sequence key={`n${i}`} from={s(i === 0 ? 0 : starts[i])} durationInFrames={s(starts[i + 1] - (i === 0 ? 0 : starts[i]))}>
           <Fade style={{ position: "absolute", left: 60, right: 140, top: i === 0 ? 1010 : 1420, fontFamily: P.font, fontWeight: 700, fontSize: 30, color: "rgba(255,255,255,0.85)", textShadow: "0 2px 8px rgba(0,0,0,0.9)", textAlign: i === 0 ? "center" : "left" }}>{n}</Fade>
         </Sequence>) : null)}
-      <div style={{ position: "absolute", top: 160, right: 40, fontFamily: P.font, fontWeight: 800, fontSize: 22, letterSpacing: 2, color: "rgba(255,255,255,0.85)",
-        background: "rgba(0,0,0,0.45)", padding: "6px 12px", borderRadius: 8 }}>{p.badge ?? "EXAMPLE CREATIVE"}</div>
+      {(p.badge ?? "EXAMPLE CREATIVE") ? <div style={{ position: "absolute", top: 160, right: 40, fontFamily: P.font, fontWeight: 800, fontSize: 22, letterSpacing: 2, color: "rgba(255,255,255,0.85)",
+        background: "rgba(0,0,0,0.45)", padding: "6px 12px", borderRadius: 8 }}>{p.badge ?? "EXAMPLE CREATIVE"}</div> : null}
       {/* sound */}
       <Audio src={staticFile("pound/audio/music.mp3")} volume={(f) => 0.1 * Math.min(1, f / 15) * Math.min(1, (s(total) - f) / 25)} />
       {p.vo.map((_, i) => <Sequence key={i} from={s(starts[i])} durationInFrames={s(p.vo[i] + 0.3)}><Audio src={staticFile(`ugc/${p.ad}/vo${i + 1}.wav`)} /></Sequence>)}
