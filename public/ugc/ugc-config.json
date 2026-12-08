@@ -189,5 +189,26 @@
    "S2",
    "S3"
   ]
+ },
+ "festive-safe-word": {
+  "title": "The Family Safe Word",
+  "search": "AI voice scam",
+  "hook": "“Mum, it's me. I need money, quickly.”",
+  "mids": [
+   "That wasn't me. It was an AI copy of my voice.",
+   "Agree a family safe word. Say it out loud."
+  ],
+  "end": "No word? Hang up. Call back.",
+  "vo": [
+   7.89,
+   11.19,
+   8.36,
+   5.48
+  ],
+  "shots": [
+   "S1",
+   "S2",
+   "S3"
+  ]
  }
 }

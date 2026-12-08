@@ -6,6 +6,7 @@ import { P } from "../pound/theme";
 export type UGCProps = {
   ad: string; short: string; search: string; hook: string; mids: string[]; end: string;
   vo: number[]; shots: string[]; have: string[];
+  badge?: string; notes?: string[]; endSub?: string; // optional: corner label, small source line per segment (hook, mid1, mid2), line under the end card
 };
 export const ugcDefaults: UGCProps = { ad: "ugc-december-diary", short: "december-diary", search: "AI UGC ads for salons", hook: "December is the worst month to miss a call.",
   mids: ["Full diary. Three phones ringing.", "Fewer calls missed, not more hours."], end: "Message us to get yours.", vo: [2.6, 10.8, 5.4, 2.2], shots: ["S1", "S2", "S3"], have: [] };
@@ -36,7 +37,7 @@ const Fade: React.FC<{ children: React.ReactNode; style?: React.CSSProperties }>
   return <div style={{ opacity: o, transform: `translateY(${(1 - o) * 16}px)`, ...style }}>{children}</div>;
 };
 
-const End: React.FC<{ text: string }> = ({ text }) => {
+const End: React.FC<{ text: string; sub?: string }> = ({ text, sub }) => {
   const frame = useCurrentFrame(); const { fps } = useVideoConfig();
   const w = spring({ frame: frame - 4, fps, config: { damping: 18 } });
   const a = interpolate(frame, [0, 8], [0, 1], { extrapolateRight: "clamp" });
@@ -44,6 +45,7 @@ const End: React.FC<{ text: string }> = ({ text }) => {
     <AbsoluteFill style={{ background: "#16233B", opacity: a, alignItems: "center", justifyContent: "center", fontFamily: P.font, color: "#fff", textAlign: "center", padding: "0 90px" }}>
       <div style={{ width: 300 * w, height: 8, background: "#6EE7A8", borderRadius: 4, marginBottom: 46 }} />
       <div style={{ fontWeight: 900, fontSize: 82, lineHeight: 1.1 }}>{text}</div>
+      {sub ? <div style={{ fontWeight: 600, fontSize: 40, lineHeight: 1.3, marginTop: 34, color: "rgba(255,255,255,0.75)" }}>{sub}</div> : null}
       <div style={{ display: "flex", alignItems: "center", gap: 18, marginTop: 70, opacity: 0.85 }}>
         <Img src={staticFile(P.logo)} style={{ width: 70, height: 70, borderRadius: 16 }} />
         <div style={{ fontWeight: 800, fontSize: 32 }}>Made by The AI Pound</div>
@@ -83,9 +85,13 @@ export const UGCAd: React.FC<UGCProps> = (p) => {
       </Sequence>
       <Sequence from={s(starts[1])} durationInFrames={s(starts[2] - starts[1])}>{lowerThird(p.mids[0])}</Sequence>
       <Sequence from={s(starts[2])} durationInFrames={s(starts[3] - starts[2])}>{lowerThird(p.mids[1])}</Sequence>
-      <Sequence from={s(starts[3])}><End text={p.end} /></Sequence>
+      <Sequence from={s(starts[3])}><End text={p.end} sub={p.endSub} /></Sequence>
+      {(p.notes || []).map((n, i) => n ? (
+        <Sequence key={`n${i}`} from={s(i === 0 ? 0 : starts[i])} durationInFrames={s(starts[i + 1] - (i === 0 ? 0 : starts[i]))}>
+          <Fade style={{ position: "absolute", left: 60, right: 140, top: i === 0 ? 1010 : 1420, fontFamily: P.font, fontWeight: 700, fontSize: 30, color: "rgba(255,255,255,0.85)", textShadow: "0 2px 8px rgba(0,0,0,0.9)", textAlign: i === 0 ? "center" : "left" }}>{n}</Fade>
+        </Sequence>) : null)}
       <div style={{ position: "absolute", top: 160, right: 40, fontFamily: P.font, fontWeight: 800, fontSize: 22, letterSpacing: 2, color: "rgba(255,255,255,0.85)",
-        background: "rgba(0,0,0,0.45)", padding: "6px 12px", borderRadius: 8 }}>EXAMPLE CREATIVE</div>
+        background: "rgba(0,0,0,0.45)", padding: "6px 12px", borderRadius: 8 }}>{p.badge ?? "EXAMPLE CREATIVE"}</div>
       {/* sound */}
       <Audio src={staticFile("pound/audio/music.mp3")} volume={(f) => 0.1 * Math.min(1, f / 15) * Math.min(1, (s(total) - f) / 25)} />
       {p.vo.map((_, i) => <Sequence key={i} from={s(starts[i])} durationInFrames={s(p.vo[i] + 0.3)}><Audio src={staticFile(`ugc/${p.ad}/vo${i + 1}.wav`)} /></Sequence>)}
