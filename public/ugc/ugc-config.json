@@ -210,5 +210,27 @@
    "S2",
    "S3"
   ]
+ },
+ "festive-night-shift": {
+  "title": "The Night Shift",
+  "search": "Working on Christmas Day",
+  "hook": "Christmas Eve. 23:47.",
+  "mids": [
+   "Carers. Nurses. Takeaway owners. Drivers.",
+   "Technology should give people time back."
+  ],
+  "end": "To everyone working this Christmas: thank you.",
+  "vo": [
+   4.13,
+   8.27,
+   15.23,
+   4.69
+  ],
+  "shots": [
+   "S1",
+   "S2",
+   "S3",
+   "S4"
+  ]
  }
 }
