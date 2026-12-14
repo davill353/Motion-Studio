@@ -9,6 +9,7 @@ import { CaseStudy01 } from "./casestudy/CaseStudy";
 import { UGCAd, ugcDefaults, ugcSeconds, UGCProps } from "./ugc/UGCAd";
 import { TwelveScams, scamDefaults, scamSeconds, ScamProps } from "./festive/TwelveScams";
 import { Autopilot, autopilotDefaults, autopilotSeconds, AutopilotProps } from "./pound/Autopilot";
+import { StoryAd, storyDefaults, storySeconds, StoryProps } from "./story/StoryAd";
 import { SEVENDAYS_SECONDS, SevenDaysAd } from "./whichone/SevenDaysAd";
 import { InboxUnwrapped, UNWRAPPED_SECONDS } from "./whichone/InboxUnwrapped";
 import { DIARY_SECONDS, DiaryDrop } from "./whichone/DiaryDrop";
@@ -93,6 +94,8 @@ export const RemotionRoot: React.FC = () => {
         calculateMetadata={({ props }: { props: UGCProps }) => ({ durationInFrames: Math.round(ugcSeconds(props) * 30) })} />
       <Composition id="Pound-Autopilot" component={Autopilot} fps={30} width={1080} height={1920} durationInFrames={720} defaultProps={autopilotDefaults}
         calculateMetadata={({ props }: { props: AutopilotProps }) => ({ durationInFrames: Math.round(autopilotSeconds(props) * 30) })} />
+      <Composition id="Story-Ad" component={StoryAd} fps={30} width={1080} height={1920} durationInFrames={900} defaultProps={storyDefaults}
+        calculateMetadata={({ props }: { props: StoryProps }) => ({ durationInFrames: Math.round(storySeconds(props) * 30) })} />
       <Composition id="Festive-12-Scams" component={TwelveScams} fps={30} width={1080} height={1920} durationInFrames={600} defaultProps={scamDefaults}
         calculateMetadata={({ props }: { props: ScamProps }) => ({ durationInFrames: Math.round(scamSeconds(props) * 30) })} />
       <Folder name="Which-One-Are-You">
