@@ -21,7 +21,7 @@ export const ugcTimeline = (vo: number[]) => {
 };
 export const ugcSeconds = (p: UGCProps) => ugcTimeline(p.vo).total;
 
-const DemoTag: React.FC = () => (
+export const DemoTag: React.FC = () => (
   <div style={{ position: "absolute", top: 330, left: 60, background: "#16233B", color: "#6EE7A8", fontFamily: P.font, fontWeight: 900, fontSize: 26, letterSpacing: 2,
     padding: "8px 16px", borderRadius: 10, border: "2px solid #6EE7A8" }}>DEMO · SAMPLE DATA</div>
 );
@@ -43,7 +43,7 @@ const Cards: React.FC<{ items: string[]; len: number }> = ({ items, len }) => {
     </AbsoluteFill>
   );
 };
-const Screen: React.FC<{ kind: "inbox" | "sheet" | "voucher" }> = ({ kind }) => {
+export const Screen: React.FC<{ kind: "inbox" | "sheet" | "voucher" }> = ({ kind }) => {
   const frame = useCurrentFrame(); const { fps } = useVideoConfig();
   const ap = (d: number) => spring({ frame: frame - d, fps, config: { damping: 18 } });
   const box: React.CSSProperties = { position: "absolute", left: 70, right: 70, top: 410, transform: "scale(0.86)", transformOrigin: "top center", background: "#fff", borderRadius: 28, overflow: "hidden", fontFamily: P.font, color: "#1d2733", boxShadow: "0 30px 70px rgba(0,0,0,0.5)" };
