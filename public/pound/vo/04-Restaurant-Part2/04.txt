@@ -1,1 +1,0 @@
-Your live menu and prices come from Google Sheets.
