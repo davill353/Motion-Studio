@@ -1,1 +1,0 @@
-Bookings get an instant reply, and the studio gets a Telegram message to approve.
