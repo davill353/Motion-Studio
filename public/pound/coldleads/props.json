@@ -1,0 +1,83 @@
+{
+ "beats": [
+  {
+   "kind": "hook",
+   "num": "",
+   "head": "3 reasons",
+   "body": "clinic leads go cold",
+   "tail": "after 6pm.",
+   "start": 0.3,
+   "vo": 3.297,
+   "c1": 0.871,
+   "c2": 2.055,
+   "c3": 2.638,
+   "audio": "pound/coldleads/b0.wav"
+  },
+  {
+   "kind": "reason",
+   "num": "1",
+   "head": "Slow replies.",
+   "body": "People often message more than one clinic. The first clear reply usually wins.",
+   "tail": "",
+   "start": 3.897,
+   "vo": 7.988,
+   "c1": 0.755,
+   "c2": 1.985,
+   "c3": 6.39,
+   "audio": "pound/coldleads/b1.wav"
+  },
+  {
+   "kind": "reason",
+   "num": "2",
+   "head": "Website forms.",
+   "body": "Nobody wants to fill in 8 boxes on their phone just to ask a price.",
+   "tail": "",
+   "start": 12.185,
+   "vo": 7.43,
+   "c1": 0.859,
+   "c2": 2.38,
+   "c3": 5.944,
+   "audio": "pound/coldleads/b2.wav"
+  },
+  {
+   "kind": "reason",
+   "num": "3",
+   "head": "Hidden basics.",
+   "body": "Opening hours, parking and starting fees shouldn't need a phone call.",
+   "tail": "",
+   "start": 19.915,
+   "vo": 7.198,
+   "c1": 0.685,
+   "c2": 2.043,
+   "c3": 5.759,
+   "audio": "pound/coldleads/b3.wav"
+  },
+  {
+   "kind": "fix",
+   "num": "",
+   "head": "Put your FAQs and booking into WhatsApp.",
+   "body": "",
+   "tail": "",
+   "start": 27.413,
+   "vo": 8.22,
+   "c1": 1.416,
+   "c2": 4.331,
+   "c3": 5.805,
+   "audio": "pound/coldleads/b4.wav"
+  },
+  {
+   "kind": "end",
+   "num": "",
+   "head": "How fast does your clinic reply after 6pm?",
+   "body": "Save this for your next campaign.",
+   "tail": "",
+   "start": 35.983,
+   "vo": 4.83,
+   "c1": 0.221,
+   "c2": 3.762,
+   "c3": 3.864,
+   "audio": "pound/coldleads/b5.wav"
+  }
+ ],
+ "total": 42.613
+}
