@@ -1,0 +1,163 @@
+{
+  "name": "Error alerts",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "4c001049-0c3e-5c5c-8c82-9a75283bd5c8",
+      "name": "When any workflow fails",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// ====== EDIT THESE ======\nreturn [{ json: {\n  telegramChatId: 'PASTE_YOUR_TELEGRAM_CHAT_ID',\n  timezone: 'Europe/London',\n  maxErrorLength: 400,\n}}];"
+      },
+      "id": "db610241-3b32-558c-817d-4032000c75a9",
+      "name": "Settings",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Turns n8n's error data into one tidy row, with secrets and personal details masked.\nconst s = $('Settings').first().json;\nconst e = $('When any workflow fails').first().json;\nconst exec = e.execution || {};\nconst err = exec.error || {};\nconst trig = e.trigger || {};               // set when the failure happened in the trigger node itself\n\nconst redact = (txt) => String(txt || '')\n  .replace(/(bearer\\s+)[a-z0-9._\\-]+/gi, '$1[hidden]')\n  .replace(/((?:access_token|refresh_token|api[_-]?key|token|secret|password|client_secret|key)[\"']?\\s*[:=]\\s*[\"']?)[^\\s\"'&,}]+/gi, '$1[hidden]')\n  .replace(/\\b[A-Za-z0-9_\\-]{32,}\\b/g, '[hidden]')                       // long random strings (keys, tokens)\n  .replace(/[\\w.+-]+@[\\w-]+\\.[\\w.-]+/g, '[email]')\n  .replace(/(?:\\+44\\s?|\\b0)7\\d{3}\\s?\\d{6}\\b/g, '[phone]');\n\nconst message = redact(err.message || trig.error?.message || 'Unknown error').slice(0, s.maxErrorLength);\nconst when = new Date().toLocaleString('en-GB', { timeZone: s.timezone });\n\nreturn [{ json: {\n  logged_at: when,\n  workflow_name: e.workflow?.name || 'Unknown workflow',\n  workflow_id: e.workflow?.id || '',\n  failed_node: exec.lastNodeExecuted || err.node?.name || trig.error?.node?.name || 'trigger',\n  error_message: message,\n  execution_id: exec.id || '',\n  execution_url: exec.url || '',\n  mode: exec.mode || trig.mode || '',\n  status: 'new',             // change to 'fixed' or 'replayed' in the sheet when you deal with it\n}}];"
+      },
+      "id": "c44664ae-5bb9-57c1-9f94-7d51cf1b5155",
+      "name": "Tidy and redact",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        440,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "append",
+        "documentId": {
+          "__rl": true,
+          "mode": "url",
+          "value": "PASTE_GOOGLE_SHEET_URL"
+        },
+        "sheetName": {
+          "__rl": true,
+          "mode": "name",
+          "value": "Errors"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "value": {},
+          "matchingColumns": [],
+          "schema": []
+        },
+        "options": {}
+      },
+      "id": "a2070804-dd74-5ed1-ad92-e2e885f06928",
+      "name": "Log to Errors tab",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.7,
+      "position": [
+        680,
+        200
+      ],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "",
+          "name": "Google Sheets account"
+        }
+      },
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $('Settings').first().json.telegramChatId }}",
+        "text": "=⚠️ A workflow failed\n\nWorkflow: {{ $('Tidy and redact').first().json.workflow_name }}\nStep: {{ $('Tidy and redact').first().json.failed_node }}\nError: {{ $('Tidy and redact').first().json.error_message }}\nTime: {{ $('Tidy and redact').first().json.logged_at }}\n\n{{ $('Tidy and redact').first().json.execution_url ? 'Open it: ' + $('Tidy and redact').first().json.execution_url : '' }}",
+        "additionalFields": {
+          "appendAttribution": false
+        }
+      },
+      "id": "de52b43a-5ed8-5068-a2c7-7cf7fa6c3c83",
+      "name": "Telegram alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [
+        680,
+        400
+      ],
+      "credentials": {
+        "telegramApi": {
+          "id": "",
+          "name": "Telegram bot"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Error alerts\nOne shared error workflow. In **each** workflow you want covered: **Settings → Error workflow → Error alerts**.\n\nIt only runs for live (active or scheduled) runs, not when you click Execute in the editor.\n\nThis workflow doesn't need to be activated.",
+        "height": 200,
+        "width": 380
+      },
+      "id": "c6386d1e-8c9f-50af-b052-d601b01f9935",
+      "name": "Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        0,
+        0
+      ]
+    }
+  ],
+  "connections": {
+    "When any workflow fails": {
+      "main": [
+        [
+          {
+            "node": "Settings",
+            "index": 0,
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Settings": {
+      "main": [
+        [
+          {
+            "node": "Tidy and redact",
+            "index": 0,
+            "type": "main"
+          }
+        ]
+      ]
+    },
+    "Tidy and redact": {
+      "main": [
+        [
+          {
+            "node": "Log to Errors tab",
+            "index": 0,
+            "type": "main"
+          },
+          {
+            "node": "Telegram alert",
+            "index": 0,
+            "type": "main"
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "Europe/London"
+  },
+  "pinData": {},
+  "active": false
+}
