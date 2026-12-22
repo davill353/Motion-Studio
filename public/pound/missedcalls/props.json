@@ -1,0 +1,50 @@
+{
+ "beats": [
+  {
+   "kind": "hook",
+   "start": 0.3,
+   "end": 3.504,
+   "audio": "pound/missedcalls/b0.wav",
+   "c1": 1.821,
+   "c2": 3.04,
+   "c3": 2.863
+  },
+  {
+   "kind": "missed",
+   "start": 3.804,
+   "end": 11.095,
+   "audio": "pound/missedcalls/b1.wav",
+   "c1": 5.859,
+   "c2": 8.831,
+   "c3": 9.481
+  },
+  {
+   "kind": "whatsapp",
+   "start": 11.445,
+   "end": 20.501,
+   "audio": "pound/missedcalls/b2.wav",
+   "c1": 14.382,
+   "c2": 15.091,
+   "c3": 18.144
+  },
+  {
+   "kind": "math",
+   "start": 20.901,
+   "end": 23.595,
+   "audio": "pound/missedcalls/b3.wav",
+   "c1": 21.992,
+   "c2": 22.712,
+   "c3": 23.056
+  },
+  {
+   "kind": "end",
+   "start": 23.995,
+   "end": 26.688,
+   "audio": "pound/missedcalls/b4.wav",
+   "c1": 24.425,
+   "c2": 25.771,
+   "c3": 26.15
+  }
+ ],
+ "total": 28.888
+}

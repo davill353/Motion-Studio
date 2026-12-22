@@ -10,6 +10,7 @@ import { UGCAd, ugcDefaults, ugcSeconds, UGCProps } from "./ugc/UGCAd";
 import { TwelveScams, scamDefaults, scamSeconds, ScamProps } from "./festive/TwelveScams";
 import { Autopilot, autopilotDefaults, autopilotSeconds, AutopilotProps } from "./pound/Autopilot";
 import { ColdLeads, coldLeadsDefaults, coldLeadsSeconds, ColdLeadsProps } from "./pound/ColdLeads";
+import { MissedCalls, missedCallsDefaults, missedCallsSeconds, MissedCallsProps } from "./pound/MissedCalls";
 import { StoryAd, storyDefaults, storySeconds, StoryProps } from "./story/StoryAd";
 import { SEVENDAYS_SECONDS, SevenDaysAd } from "./whichone/SevenDaysAd";
 import { InboxUnwrapped, UNWRAPPED_SECONDS } from "./whichone/InboxUnwrapped";
@@ -95,6 +96,8 @@ export const RemotionRoot: React.FC = () => {
         calculateMetadata={({ props }: { props: UGCProps }) => ({ durationInFrames: Math.round(ugcSeconds(props) * 30) })} />
       <Composition id="Pound-Autopilot" component={Autopilot} fps={30} width={1080} height={1920} durationInFrames={720} defaultProps={autopilotDefaults}
         calculateMetadata={({ props }: { props: AutopilotProps }) => ({ durationInFrames: Math.round(autopilotSeconds(props) * 30) })} />
+      <Composition id="Pound-MissedCalls" component={MissedCalls} fps={30} width={1080} height={1920} durationInFrames={900} defaultProps={missedCallsDefaults}
+        calculateMetadata={({ props }: { props: MissedCallsProps }) => ({ durationInFrames: Math.round(missedCallsSeconds(props) * 30) })} />
       <Composition id="Pound-ColdLeads" component={ColdLeads} fps={30} width={1080} height={1920} durationInFrames={960} defaultProps={coldLeadsDefaults}
         calculateMetadata={({ props }: { props: ColdLeadsProps }) => ({ durationInFrames: Math.round(coldLeadsSeconds(props) * 30) })} />
       <Composition id="Story-Ad" component={StoryAd} fps={30} width={1080} height={1920} durationInFrames={900} defaultProps={storyDefaults}
