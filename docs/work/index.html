@@ -33,7 +33,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid #2b3d5f}
 <h1>Systems I've built and run</h1>
 <p>I'm David, the person behind The AI Pound. Everything on this page is a working system I designed, built and run myself, not a mock-up or a template. Demos use made-up businesses and sample data, so you can try them safely.</p>
 <div class="stats">
-  <div class="stat"><b>8</b><span>working systems</span></div>
+  <div class="stat"><b>9</b><span>systems built and tested</span></div>
   <div class="stat"><b>110+</b><span>n8n workflow steps</span></div>
   <div class="stat"><b>4</b><span>platforms posted to from one sheet</span></div>
   <div class="stat"><b>2</b><span>channels: WhatsApp and Telegram</span></div>
@@ -48,9 +48,9 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid #2b3d5f}
     <span class="tag live">LIVE DEMO</span><span class="tag">RESTAURANT · SALON · CLINIC</span>
     <h3>WhatsApp and Telegram booking assistants</h3>
     <dl><dt>Problem</dt><dd>Messages after hours go unanswered, and customers book with whoever replies first.</dd>
-    <dt>What it does</dt><dd>Answers prices, hours, parking and menus, takes bookings, and passes the chat to staff on "HUMAN" or anything sensitive.</dd>
+    <dt>What it does</dt><dd>Answers prices, hours, parking and menus, takes bookings, and passes the chat to staff on "HUMAN" or anything sensitive. The clinic version has four safety stops (active infection, pregnancy, Roaccutane, under-18) that hand over to a person before anything is booked.</dd>
     <dt>How</dt><dd>One n8n workflow, a separate Pinecone knowledge base per business (RAG), so answers come from the business's own information, not guesswork.</dd></dl>
-    <div class="tools"><code>n8n</code><code>Pinecone</code><code>WhatsApp Cloud API</code><code>Telegram</code><code>LLM</code></div>
+    <div class="tools"><code>n8n</code><code>Pinecone</code><code>WhatsApp Cloud API</code><code>Telegram</code><code>OpenAI / Claude</code></div>
     <a class="btn" href="mailto:david@theaipound.co.uk?subject=Live%20demo">Ask for the live demo</a>
   </div>
 </div>
@@ -66,13 +66,24 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid #2b3d5f}
   </div>
 </div>
 
+<div class="work">
+  <div>
+    <span class="tag">TESTED LIVE</span><span class="tag">RESTAURANT · CAFÉ</span>
+    <h3>Restaurant order engine</h3>
+    <dl><dt>Problem</dt><dd>Orders taken by hand at a busy counter, with mistakes nobody sees until the bag is opened.</dd>
+    <dt>What it does</dt><dd>Turns a free-text order into a priced basket from the live menu (size, milk, quantity, allergen notes). Prices are calculated in code, never by the AI. A clean order goes for approval, an unavailable item is politely refused, and an unclear request gets a question instead of a guess.</dd>
+    <dt>Tested</dt><dd>Two flat whites and a large oat latte priced correctly at £10.60, and an unavailable item correctly refused.</dd></dl>
+    <div class="tools"><code>n8n</code><code>JavaScript</code><code>OpenAI / Claude</code><code>Google Sheets</code></div>
+  </div>
+</div>
+
 <h2>Content and marketing</h2>
 <p class="sub">The systems that run The AI Pound's own channels, every day.</p>
 
 <div class="work v">
   <video src="media/publisher.mp4" poster="media/publisher.jpg" controls preload="none" playsinline></video>
   <div>
-    <span class="tag live">RUNS OUR CHANNELS</span><span class="tag">47 STEPS</span>
+    <span class="tag live">LIVE-TESTED</span><span class="tag">47 STEPS</span>
     <h3>Social media publisher</h3>
     <dl><dt>Problem</dt><dd>Posting one video to four platforms by hand takes an hour and mistakes slip through.</dd>
     <dt>What it does</dt><dd>Reads a Google Sheet calendar, runs a compliance check, asks for approval on Telegram, then posts to YouTube Shorts, Instagram Reels, Facebook and TikTok and writes the links back.</dd>
@@ -97,7 +108,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid #2b3d5f}
     <span class="tag">15 STEPS</span><span class="tag">HEALTH AND BEAUTY</span>
     <h3>Compliant ad script writer</h3>
     <dl><dt>What it does</dt><dd>A brief form goes in. AI writes UGC ad scripts, then a rule check and a second AI review flag risky claims before a person approves them on Telegram.</dd></dl>
-    <div class="tools"><code>n8n</code><code>LLM</code><code>Google Sheets</code><code>Telegram</code></div>
+    <div class="tools"><code>n8n</code><code>OpenAI / Claude</code><code>Google Sheets</code><code>Telegram</code></div>
   </div>
 </div>
 
@@ -120,7 +131,7 @@ footer{color:var(--muted);font-size:14px;border-top:1px solid #2b3d5f}
 </div>
 <div class="work">
   <div>
-    <span class="tag">RELIABILITY</span>
+    <span class="tag">RELIABILITY</span><span class="tag">NEW</span>
     <h3>Error alerts for every workflow</h3>
     <dl><dt>What it does</dt><dd>When any workflow fails, it logs the error to a sheet and sends a Telegram alert with a link to the run, after masking keys, emails and phone numbers.</dd></dl>
     <div class="tools"><code>n8n Error Trigger</code><code>Google Sheets</code><code>Telegram</code></div>
