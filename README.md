@@ -25,9 +25,11 @@ Both forms post straight to n8n webhooks, which write the lead to a Google Sheet
 
 ## The publisher
 
-Videos live in `renders/`. A row in a Google Sheet queues a post: title, captions and tags per platform, video path, publish time. The n8n workflow then:
+**Videos do not live in this repo.** Renders, video source, customer material and internal automation exports belong in the private repo `davill353/Motion-Studio-Private`, which is where `renders/` sits. This repo is public and carries the website only, so nothing here should ever be a render, a client asset or a contact list.
 
-1. Checks the video is committed here, and refuses to publish a file that only exists on a local machine.
+A row in a Google Sheet queues a post: title, captions and tags per platform, video path, publish time. The n8n workflow then:
+
+1. Checks the video is committed to the private repo, and refuses to publish a file that only exists on a local machine.
 2. Uploads and publishes to TikTok, YouTube Shorts, Instagram and Facebook.
 3. Writes the live links back to the sheet row.
 
